@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이미지 갤러리</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    background: #0f1115;
+    color: #e6e8eb;
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+  header {
+    max-width: 1200px;
+    margin: 0 auto 24px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  p.sub {
+    margin-top: 8px;
+    color: #8b94a3;
+    font-size: 0.95rem;
+  }
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  figure {
+    background: #181b22;
+    border: 1px solid #232733;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  figure:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+  }
+  figcaption {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #8b94a3;
+    border-top: 1px solid #232733;
+  }
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lightbox .close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: #fff;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>이미지 갤러리</h1>
+    <p class="sub">총 4장 · 클릭하면 크게 볼 수 있어요</p>
+  </header>
+
+  <main class="grid">
+    <figure data-src="photo_AQADtg9rG7SJsFd-_q75.jpg">
+      <img src="photo_AQADtg9rG7SJsFd-_q75.jpg" alt="이미지 1" loading="lazy">
+      <figcaption>photo 1 · 1254 × 1254</figcaption>
+    </figure>
+    <figure data-src="photo_AQADtw9rG7SJsFd-_q75.jpg">
+      <img src="photo_AQADtw9rG7SJsFd-_q75.jpg" alt="이미지 2" loading="lazy">
+      <figcaption>photo 2 · 854 × 1280</figcaption>
+    </figure>
+    <figure data-src="photo_AQADuA9rG7SJsFd-_q75.jpg">
+      <img src="photo_AQADuA9rG7SJsFd-_q75.jpg" alt="이미지 3" loading="lazy">
+      <figcaption>photo 3 · 1280 × 720</figcaption>
+    </figure>
+    <figure data-src="photo_AQADuQ9rG7SJsFd-_q75.jpg">
+      <img src="photo_AQADuQ9rG7SJsFd-_q75.jpg" alt="이미지 4" loading="lazy">
+      <figcaption>photo 4 · 960 × 1280</figcaption>
+    </figure>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close" aria-label="닫기">&times;</button>
+    <img src="" alt="확대 이미지" id="lightbox-img">
+  </div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('figure').forEach(fig => {
+    fig.addEventListener('click', () => {
+      lightboxImg.src = fig.dataset.src;
+      lightbox.classList.add('open');
+    });
+  });
+  const close = () => { lightbox.classList.remove('open'); lightboxImg.src = ''; };
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox || e.target.classList.contains('close')) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
+</body>
+</html>
